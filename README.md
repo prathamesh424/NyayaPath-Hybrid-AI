@@ -1,98 +1,172 @@
-# LegalTalk (लीगलटॉक)
-### Voice-First Indian Legal Assistance Platform for Citizens & Advocates
-> **अपनी भाषा में बोलें, कानून सरल समझें (Speak in Your Language, Understand the Law Simply)**
+# NyayaPath Hybrid AI (न्यायपथ)
+### Voice-First Multilingual Legal Action Platform for India Powered by Firebase AI Logic Hybrid Inference
+> **अपनी भाषा में बोलें, कानून सरल समझें (Speak in Your Language, Understand the Law with Hybrid AI)**
 
-Powered by **Gnani AI (Prisma STT & Timbre TTS)**, **Next.js 15, TypeScript, Tailwind CSS**, and **Supabase**.
+Built for the **Google Firebase #BuildHybridAI 2026 Hackathon**.
 
----
-
-## ⚖️ The Problem We Are Solving
-
-Ordinary Indian citizens, tenants, shop owners, and consumers struggle to understand their legal situations, court summons, and notices:
-1. Legal notices are written in dense, archaic legal English.
-2. Information in Indian languages (Hindi, Marathi, Gujarati, etc.) is scarce or non-existent.
-3. Citizens don't know what immediate actions to take, what deadlines apply, or what questions to ask when meeting a lawyer.
-4. Unscrupulous parties exploit this fear to dispossess people or extort settlements.
-
-**LegalTalk transforms this experience through voice:**
-Citizens explain their legal situation by voice in their mother tongue ➔ **Gnani Prisma STT** transcribes accurately ➔ AI breaks down the legal situation into plain, jargon-free explanations ➔ **Gnani Timbre TTS** speaks the advice and follow-up questions back in their language ➔ Legal notices are explained with deadlines and do's/don'ts ➔ Actionable lawyer meeting prep kits are generated.
+Licensed under the **Apache 2.0 License**.
 
 ---
 
-## 🌟 Core Features
+## ⚖️ Executive Summary
 
-### 1. Voice-First Legal Assistant (बोलकर समस्या बताएं)
-- **Central Voice Interaction:** A prominent, interactive microphone on mobile and desktop.
-- **Multilingual Support:** Hindi (हिंदी), Marathi (मराठी), Hinglish, Indian English, Gujarati, Bengali, etc.
-- **Gnani AI Prisma v3.0 STT:** Accurately captures colloquial and code-mixed Indian speech.
-- **Gnani AI Timbre v3.0 TTS:** Speaks the simplified explanation and follow-up queries aloud in a warm, natural Indian voice.
-- **Interactive Breakdown:**
-  - *Plain-Language Legal Summary*
-  - *Your Statutory Rights & Protections*
-  - *Urgency Clock & Deadlines*
-  - *Immediate Next Steps*
+**NyayaPath Hybrid AI** transforms how 900+ million non-English speaking citizens in India access legal rights and navigate critical disputes (land encroachment under Order 39 CPC, Section 138 NI Act cheque dishonour, tenancy evictions, consumer fraud, traffic e-challans, and police summons).
 
-### 2. Legal Notice & Summons Explainer (कानूनी नोटिस समझें)
-- Paste or upload any Indian legal notice (e.g. *Section 138 NI Act Cheque Bounce Notice*, *Tenant Eviction Notice*, *Section 41A CrPC Police Appearance Notice*, *SARFAESI Loan Recall Notice*).
-- Instant breakdown:
-  - **Who sent it and why?**
-  - **What are they demanding?**
-  - **Statutory Deadlines** (e.g., *15-day cure period under Section 138*).
-  - **What happens if you ignore it?**
-  - **What you should do right now vs. what you should NEVER do.**
-  - **Voice Narration** via Gnani Timbre so users can listen rather than read complex text.
-
-### 3. Chronological Case Timeline
-- Automatically arranges spoken events and notice dates in chronological order.
-- Highlights admitted occurrences vs. disputed events.
-
-### 4. Evidence & Document Checklist
-- Tells the citizen exactly which documents to find and preserve (e.g., *Postal envelopes with speed post barcodes*, *Leave & license agreements*, *UPI payment receipts*, *7/12 Satbara extract*).
-
-### 5. Lawyer Meeting & Court Hearing Prep Kit (वकील से मिलने की तैयारी)
-- Prepares citizens before they spend money at an advocate's chamber:
-  - **Top 5-8 sharp questions to ask the lawyer** (with Hindi / Marathi translations).
-  - **Document Checklist to carry in their bag**.
-  - **Step-by-Step 3-Phase Action Plan** (Days 1-7, Days 8-15, Days 16-30).
-  - **Courtroom behavior & hearing conduct tips**.
-  - **Fee & billing clarity questions**.
-
-### 6. Seamless Dual-Mode Operation
-- **Citizen Mode (LegalTalk Voice Assistant):** User-friendly, voice-first guidance for individuals and clients.
-- **Advocate Chamber Mode (Case Briefs & Pleadings Workspace):** For lawyers managing multiple client cases, WhatsApp voice note audio, and downloading court-ready PDF briefs.
-
-### 7. Ethical Compliance & Legal Disclaimer
-- Strictly follows legal information vs. legal advice boundaries:
-  > *"LegalTalk provides general legal information, document explanation, and procedural guidance in Indian languages. It does not constitute formal advocate-client representation. For court representation, consult a registered Advocate."*
+By uniting **Firebase AI Logic Hybrid Inference**, **Chrome Built-in AI (Gemini Nano)**, and **Gnani AI's Indic Voice Stack (Prisma STT + Timbre TTS 48kHz)**, NyayaPath provides:
+1. **On-Device Private Intake**: Sensitive legal narrations are processed directly on the citizen's device without cloud round-trips.
+2. **Cloud AI Legal Reasoning**: Advanced multi-statute roadmap synthesis and document clause analysis via Firebase Cloud AI (`gemini-2.5-flash`).
+3. **Transparent Execution Source**: Every single card, timeline, and brief visibly reports whether it ran `⚡ On-Device` or `☁️ In-Cloud`, with exact latency and reasoning.
 
 ---
 
-## 🛠️ Technology Stack
+## 🏗️ Hybrid AI Architecture
 
-| Component | Technology |
+```mermaid
+flowchart TD
+    User([Citizen Voice / Text in 12 Indic Languages]) --> STT[Gnani AI Prisma STT]
+    STT --> RawText[Raw Distressed Spoken Statement]
+    
+    RawText --> Router{Firebase AI Logic Hybrid Router\nInferenceMode: PREFER_ON_DEVICE}
+    
+    subgraph OnDevice["⚡ On-Device AI (Chrome Built-in AI / Gemini Nano)"]
+        Router -->|Supported Browser & Intake Task| Nano[Local Gemini Nano Execution]
+        Nano --> IntakeResult[Category, Confirmed Facts, Entities & Follow-Up Question]
+    end
+    
+    IntakeResult --> ReviewStep[Citizen Fact Review & Clarification Interface]
+    ReviewStep --> ConsentCheck{Cloud Consent Granted?}
+    
+    subgraph CloudAI["☁️ Firebase Cloud AI (Gemini Flash)"]
+        ConsentCheck -->|Yes + Deep Analysis| CloudModel[Firebase AI Logic Cloud Backend\nModel: gemini-2.5-flash]
+        Router -->|Unsupported Device / Notice Upload| CloudModel
+        CloudModel --> StatutoryPlan[Statutory Action Roadmap, Evidence Checklist & Case Brief]
+    end
+    
+    ConsentCheck -->|Local Only Mode| LocalHeuristic[On-Device Rule Reasoner]
+    LocalHeuristic --> StatutoryPlan
+    
+    StatutoryPlan --> Badge[Live InferenceSourceBadge\nReports on_device vs in_cloud + Latency]
+    StatutoryPlan --> TTS[Gnani AI Timbre TTS 48kHz Voice Synthesis]
+    TTS --> VoiceOut([Spoken Legal Brief in Citizen Mother Tongue])
+    
+    StatutoryPlan --> Firestore[(Cloud Firestore\nConsent-Based Case Vault)]
+```
+
+---
+
+## 🚀 Core Features
+
+### 1. Hybrid Inference Engine (`firebase/ai`)
+- **`InferenceMode.PREFER_ON_DEVICE`**: Prioritizes local execution using Chrome's Prompt API / Gemini Nano when supported.
+- **Automated Graceful Fallback**: Automatically switches to Firebase Cloud AI (`gemini-2.5-flash`) when running on mobile, non-flagged desktop browsers, or when processing dense legal documents.
+- **Live Capability Probing**: Probes `window.ai.languageModel` at runtime to detect model availability (`readily`, `after-download`, or `unavailable`).
+- **Real Metadata Attribution**: Inspects `result.response.inferenceSource` to display true execution location (`on_device` vs `in_cloud`) without simulation.
+
+### 2. On-Device Fact Extraction & Citizen Review
+- Short legal intake narratives run on-device.
+- Identifies confirmed facts, dates, opposing parties, and the single most critical follow-up question.
+- Gives the citizen an interactive review step to verify and edit facts before initiating deep statutory reasoning.
+
+### 3. Voice-First Indic Accessibility
+- **Speech-to-Text**: Powered by **Gnani AI Prisma v3.0**, capturing colloquial Hindi, Marathi, Gujarati, Tamil, Telugu, Kannada, Bengali, Punjabi, Malayalam, Odia, and Hinglish.
+- **Text-to-Speech**: Powered by **Gnani AI Timbre v3.0 at 48kHz**, offering natural male and female voices (Shivani, Kalpana, Lakshmi, Avinash, Devansh, Shubham, Prakash, Yashraj) with 1x to 2x speed adjustment.
+
+### 4. Notice & Contract Guardian (`/notices`)
+- Analyzes statutory notices, lease agreements, employment bonds, and loan paperwork.
+- Employs Firebase Cloud AI to parse dense clauses, red flags, hidden traps, and statutory deadlines.
+
+### 5. Visible Hybrid AI Dashboard & Badges
+- **Hybrid AI Dashboard**: Controls execution strategy (`⚡ Hybrid Prefer On-Device`, `🔒 Strict Local Only`, `☁️ Cloud Only`).
+- **InferenceSourceBadge**: Shows latency, model name, and routing reason on every response card.
+
+---
+
+## 🔥 Firebase Services Integrated
+
+| Firebase Service | Implementation Details |
 |---|---|
-| **Frontend & Framework** | Next.js 15 (App Router), React 19, TypeScript |
-| **Styling** | Tailwind CSS (Navy Blue & Amber Legal Theme) |
-| **Speech-to-Text (STT)** | Gnani AI Prisma v3.0 REST API (`api.vachana.ai/stt/v3`) |
-| **Text-to-Speech (TTS)** | Gnani AI Timbre v3.0 REST API (`api.vachana.ai/api/v1/tts/inference`) |
-| **Reasoning & Simplification** | Indian Legal Heuristic Engine + Gemini / OpenAI API |
-| **Database & Auth** | Supabase (PostgreSQL with RLS & Profile Triggers) |
-| **PDF Generation** | jsPDF (Formal Court Brief Layout) |
+| **Firebase AI Logic (`firebase/ai`)** | Real hybrid inference combining on-device Gemini Nano and cloud `gemini-2.5-flash` with `InferenceMode.PREFER_ON_DEVICE`. |
+| **Firebase App Check (`firebase/app-check`)** | Token-based API security protecting client endpoints and cloud reasoning against unauthorized traffic. |
+| **Firebase Remote Config (`firebase/remote-config`)** | Dynamic remote management for inference modes, default cloud models, and feature rollout flags. |
+| **Cloud Firestore (`firebase/firestore`)** | Opt-in, consent-controlled case history storage. Only persists case records when explicit user consent is granted. |
+| **Firebase Authentication (`firebase/auth`)** | Anonymous authentication supporting immediate, friction-free citizen onboarding. |
 
 ---
 
-## ⚡ Quick Start
+## 🛡️ Privacy & User Control
 
-```powershell
-# 1. Install dependencies
+1. **Local-First Processing**: Sensitive initial facts and classifications are computed on-device.
+2. **Explicit Cloud Consent**: Case information is only sent to cloud models if the citizen explicitly opts in via the Privacy & Consent control.
+3. **Client-Side Redaction**: Citizen names, phone numbers, and identifying details can be reviewed and edited prior to cloud transmission.
+4. **Zero API Key Leakage**: Client code relies on safe `NEXT_PUBLIC_FIREBASE_*` configuration, with App Check enforcing domain legitimacy.
+
+---
+
+## 🧪 Demonstration Scenario for Hackathon Judges
+
+### Scenario A: On-Device Fact Extraction (Chrome 139+ with Prompt API)
+1. Open the application at `http://localhost:3000/`.
+2. Inspect the **Firebase AI Logic Dashboard** at the top; notice the green status badge: `🟢 Chrome Prompt API Detected`.
+3. Speak or select a scenario (e.g. *"Tenant Eviction Threat"*).
+4. **Result:** The **On-Device Fact Extraction** card appears instantly with an `⚡ On-Device AI (Gemini Nano)` badge and ~15-30ms latency. Notice that confirmed facts and key parties are extracted locally.
+
+### Scenario B: Hybrid Cloud Fallback (Standard Browser / Deep Statutory Reasoning)
+1. Review the extracted facts and click **Generate Legal Roadmap & Brief**.
+2. **Result:** The system triggers deep multi-statute reasoning. The response card displays `☁️ Cloud AI (Gemini 2.5 Flash)` with latency (~500-900ms), providing a 4-step actionable roadmap, evidence checklist, and lawyer meeting prep kit.
+3. Click **Listen Full Brief** to hear the spoken explanation via Gnani Timbre TTS in the chosen Indic language.
+
+### Scenario C: Strict Local Privacy Mode
+1. In the **Firebase AI Logic Dashboard**, select **🔒 Strict Local (No Cloud)**.
+2. Submit a legal query.
+3. **Result:** The application enforces on-device execution, ensuring zero data leaves the client machine.
+
+---
+
+## 💻 Local Setup & Development
+
+### Prerequisites
+- Node.js 20+ / 22+
+- `pnpm` package manager
+- (Optional) Chrome Desktop 139+ with `#prompt-api-for-gemini-nano` enabled for on-device testing.
+
+### 1. Clone & Install Dependencies
+```bash
+git clone https://github.com/your-username/BaatSeBrief.git
+cd BaatSeBrief
 pnpm install
+```
 
-# 2. Run local dev server
-npx next dev
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
+Fill in your Firebase credentials from your [Firebase Console](https://console.firebase.google.com):
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSy...
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
+NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abcdef
+
+# Gnani AI API key (for STT + TTS)
+NEXT_PUBLIC_GNANI_API_KEY=vach_...
+```
+
+### 3. Run Development Server
+```bash
+pnpm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### 4. Build for Production
+```bash
+pnpm run build
+```
+
 ---
 
-## 👥 Built for Gnani AI Great Indian AI Internship
-Showcases the transformative power of **Gnani AI's Indic Speech Intelligence (Prisma STT & Timbre TTS)** in making legal justice accessible to every Indian citizen.
+## 📜 Open Source License
+
+This project is licensed under the **Apache License, Version 2.0**. See the [LICENSE](LICENSE) file for details.

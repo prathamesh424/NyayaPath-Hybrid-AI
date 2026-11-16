@@ -113,6 +113,10 @@ export default function Navbar({
                 <span className="text-[10px] bg-brass-500/10 text-brass-700 dark:text-brass-300 border border-brass-500/20 px-1.5 py-0.5 rounded font-mono font-medium tracking-wide">
                   न्यायपथ
                 </span>
+                <span className="hidden sm:inline-flex items-center space-x-1 text-[9px] bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 rounded-full font-mono font-bold tracking-tight">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Hybrid AI</span>
+                </span>
               </div>
             </Link>
           </div>
