@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================================
+   NYAYAPATH (न्यायपथ) — BESPOKE EDITORIAL & LUXURY NOIR THEME
+   Eliminates "AI Slop" via Architectural Depth, Fine Linens,
+   Burnished Heritage Brass & Sophisticated Micro-Hairlines.
+   ======================================================== */
+
+:root {
+  --bg-primary: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FDFDFC;
+  --bg-inset: #F0EEE8;
+  --border-subtle: #E6E2D8;
+  --border-strong: #D4CEBF;
+  --border-focus: #C5A059;
+  
+  --text-primary: #17181C;
+  --text-secondary: #4A4D57;
+  --text-muted: #747885;
+
+  --accent-gold: #C5A059;
+  --accent-gold-light: #DFC182;
+  --accent-gold-dark: #9E7B31;
+  --accent-gold-bg: rgba(197, 160, 89, 0.08);
+  --accent-gold-border: rgba(197, 160, 89, 0.25);
+  --accent-gold-text: #8A6417;
+
+  --surface-glow: rgba(197, 160, 89, 0.04);
+}
+
+.dark {
+  --bg-primary: #0A0B0F;
+  --bg-surface: #12131A;
+  --bg-surface-elevated: #171922;
+  --bg-inset: #0E0F15;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-focus: #DFC182;
+
+  --text-primary: #EDEDF2;
+  --text-secondary: #9DA1B0;
+  --text-muted: #656977;
+
+  --accent-gold: #DFC182;
+  --accent-gold-light: #EAD5A6;
+  --accent-gold-dark: #B89243;
+  --accent-gold-bg: rgba(223, 193, 130, 0.09);
+  --accent-gold-border: rgba(223, 193, 130, 0.22);
+  --accent-gold-text: #E8CF99;
+
+  --surface-glow: rgba(223, 193, 130, 0.06);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--surface-glow), transparent 70%);
+}
+
+.dark body {
+  background-color: #0A0B0F;
+  color: #EDEDF2;
+}
+
+/* Custom Minimalist Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4CEBF;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #252834;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B0A997;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3B3F50;
+}
+
+/* Editorial Legal Display Typography */
+.font-serif-legal {
+  font-family: Georgia, 'Playfair Display', Cambria, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+}
+
+/* Restrained, Luxurious Focus Rings */
+*:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Custom Glass & Card Elevation Classes */
+.legal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.01);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark .legal-card {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.legal-card-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.dark .legal-card-elevated {
+  background-color: #161822;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Gold Button Signature Styling (Matte Brass Luxury, Zero Neon AI-Slop) */
+.btn-gold {
+  background: linear-gradient(180deg, #D5B468 0%, #C5A059 100%);
+  color: #0A0A0D;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(197, 160, 89, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-gold:hover {
+  background: linear-gradient(180deg, #E2C47E 0%, #D4AF64 100%);
+  box-shadow: 0 4px 14px rgba(197, 160, 89, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-0.5px);
+}
+.btn-gold:active {
+  transform: translateY(0.5px);
+  box-shadow: 0 1px 4px rgba(197, 160, 89, 0.2);
+}
+
+.dark .btn-gold {
+  background: linear-gradient(180deg, #E8D09E 0%, #DFC182 100%);
+  color: #0C0D12;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 10px rgba(223, 193, 130, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.dark .btn-gold:hover {
+  background: linear-gradient(180deg, #F0DBB0 0%, #E8CB8E 100%);
+  box-shadow: 0 4px 16px rgba(223, 193, 130, 0.38);
+}
+
+/* Subtle Soundwave Pulse Animation for Audio Visualizer */
+@keyframes acoustic-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.08); opacity: 0.2; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+.animate-acoustic-ring {
+  animation: acoustic-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
