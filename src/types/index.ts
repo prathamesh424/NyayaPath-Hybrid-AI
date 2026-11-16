@@ -389,4 +389,15 @@ export interface LegalActionPlan {
   };
   disclaimer: string;
   providerUsed?: string;
+  hybridExecution?: HybridExecutionMetadata;
+}
+
+export interface HybridExecutionMetadata {
+  inferenceSource: 'on_device' | 'in_cloud';
+  mode: 'prefer_on_device' | 'only_on_device' | 'only_in_cloud' | 'prefer_in_cloud';
+  latencyMs: number;
+  modelName: string;
+  reason: string;
+  onDeviceAvailable: boolean;
+  timestamp: string;
 }

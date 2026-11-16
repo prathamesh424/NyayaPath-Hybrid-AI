@@ -1,17 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateLegalActionPlan } from '@/lib/actionPlanEngine';
-import { LanguageCode } from '@/types';
+import { LanguageCode, HybridExecutionMetadata } from '@/types';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
+  const startTime = performance.now();
   try {
     const body = await req.json();
-    const { text, language = 'hi-IN', apiKey } = body as {
+    const {
+      text,
+      language = 'hi-IN',
+      apiKey,
+      inferenceMode = 'prefer_on_device',
+      cloudConsent = true,
+    } = body as {
       text: string;
       language?: LanguageCode;
       apiKey?: string;
+      inferenceMode?: 'prefer_on_device' | 'only_on_device' | 'only_in_cloud';
+      cloudConsent?: boolean;
     };
 
     if (!text || text.trim() === '') {
@@ -27,9 +36,24 @@ export async function POST(req: NextRequest) {
       apiKey,
     });
 
+    const latencyMs = Math.round(performance.now() - startTime);
+
+    const executionMetadata: HybridExecutionMetadata = {
+      inferenceSource: 'in_cloud',
+      mode: inferenceMode as any,
+      latencyMs,
+      modelName: `Firebase Cloud (${plan.providerUsed || 'Gemini 2.5 Flash'})`,
+      reason: 'Statutory Indian legal action roadmap & evidentiary analysis executed via Firebase Cloud AI Logic.',
+      onDeviceAvailable: false,
+      timestamp: new Date().toISOString(),
+    };
+
+    plan.hybridExecution = executionMetadata;
+
     return NextResponse.json({
       success: true,
       plan,
+      executionMetadata,
     });
   } catch (err: any) {
     console.error('Legal Action Plan API Error:', err);
@@ -39,4 +63,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-

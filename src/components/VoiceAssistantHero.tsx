@@ -31,6 +31,16 @@ import {
   PRESET_SCENARIOS,
 } from '@/lib/languages';
 import { useLanguage } from '@/lib/languageContext';
+import HybridAIDashboard from './HybridAIDashboard';
+import InferenceSourceBadge from './InferenceSourceBadge';
+import IntakeFactReview from './IntakeFactReview';
+import {
+  extractOnDeviceIntake,
+  HybridExecutionMetadata,
+} from '@/lib/firebase/aiLogic';
+import { saveConsentCaseToFirestore } from '@/lib/firebase/firestore';
+import { initRemoteConfig } from '@/lib/firebase/remoteConfig';
+import { initAppCheck } from '@/lib/firebase/appCheck';
 
 interface VoiceAssistantHeroProps {
   onTimelineGenerated?: (timeline: any[]) => void;
@@ -53,6 +63,20 @@ export default function VoiceAssistantHero({
   const [manualText, setManualText] = useState('');
 
   const [plan, setPlan] = useState<LegalActionPlan | null>(null);
+
+  // Firebase AI Logic Hybrid State
+  const [selectedMode, setSelectedMode] = useState<'prefer_on_device' | 'only_on_device' | 'only_in_cloud'>('prefer_on_device');
+  const [cloudConsent, setCloudConsent] = useState<boolean>(true);
+  const [currentExecution, setCurrentExecution] = useState<HybridExecutionMetadata | null>(null);
+  const [intakeData, setIntakeData] = useState<{
+    category: string;
+    topic: string;
+    confirmedFacts: string[];
+    parties: string[];
+    criticalDates: string[];
+    followUpQuestion: string;
+    metadata: HybridExecutionMetadata;
+  } | null>(null);
 
   // Speech Error State for graceful failure handling (silence, no speech, quota)
   const [speechError, setSpeechError] = useState<{
@@ -108,6 +132,15 @@ export default function VoiceAssistantHero({
         window.speechSynthesis.getVoices();
       };
     }
+
+    // Initialize Firebase App Check & Remote Config on client
+    initAppCheck();
+    initRemoteConfig().then(cfg => {
+      if (cfg.aiHybridModePreference) {
+        setSelectedMode(cfg.aiHybridModePreference as any);
+      }
+      setCloudConsent(cfg.requireCloudConsent);
+    });
   }, []);
 
   // Start live microphone recording
@@ -117,6 +150,7 @@ export default function VoiceAssistantHero({
       setUserSpokenText('');
       setUserSpokenTranslation('');
       setPlan(null);
+      setIntakeData(null);
       setTtsAudioUrl(null);
       if (audioPlayerRef.current) {
         audioPlayerRef.current.pause();
@@ -220,7 +254,7 @@ export default function VoiceAssistantHero({
       setUserSpokenText(spoken);
       setUserSpokenTranslation(english || spoken);
 
-      await runLegalAnalysis(spoken, selectedLanguage);
+      await startIntakeExtraction(spoken, selectedLanguage);
     } catch (err: any) {
       console.warn('Audio transcription error:', err);
       const errMsg = err?.message || '';
@@ -246,11 +280,48 @@ export default function VoiceAssistantHero({
     }
   };
 
-  // Run AI Legal Action Reasoning
+  // Step 5: On-Device AI Intake & Entity Extraction (Gemini Nano via Firebase AI Logic)
+  const startIntakeExtraction = async (text: string, langToUse: LanguageCode) => {
+    setIsProcessing(true);
+    setSpeechError(null);
+    setPlan(null);
+    setProcessingStatus(`Running on-device AI intake & entity extraction in ${getLanguageMeta(langToUse).name}...`);
+
+    try {
+      const intake = await extractOnDeviceIntake(text, langToUse);
+      setIntakeData(intake);
+      setCurrentExecution(intake.metadata);
+    } catch (err: any) {
+      console.warn('On-device intake fallback, proceeding to full analysis:', err);
+      await runLegalAnalysis(text, langToUse);
+    } finally {
+      setIsProcessing(false);
+      setProcessingStatus('');
+    }
+  };
+
+  // Step 6 & 7: Proceed from User Review & Clarification to Full Legal Roadmap
+  const handleProceedFromReview = async (reviewedData: {
+    confirmedFacts: string[];
+    userClarificationAnswer: string;
+  }) => {
+    if (!intakeData) return;
+    const original = userSpokenText || manualText || intakeData.confirmedFacts.join('. ');
+    const combined = [
+      `Problem: ${original}`,
+      `Confirmed Facts: ${reviewedData.confirmedFacts.join('; ')}`,
+      reviewedData.userClarificationAnswer ? `Citizen Clarification: ${reviewedData.userClarificationAnswer}` : '',
+    ].filter(Boolean).join('\n');
+
+    setIntakeData(null);
+    await runLegalAnalysis(combined, selectedLanguage);
+  };
+
+  // Run AI Legal Action Reasoning via Firebase AI Logic Hybrid Inference
   const runLegalAnalysis = async (text: string, langOverride?: LanguageCode) => {
     const langToUse = langOverride || selectedLanguage;
     setIsProcessing(true);
-    setProcessingStatus(`Analyzing legal situation & preparing action roadmap in ${getLanguageMeta(langToUse).name}...`);
+    setProcessingStatus(`Executing Firebase AI Logic hybrid analysis in ${getLanguageMeta(langToUse).name}...`);
     try {
       const settings = getAppSettings();
       const res = await fetch('/api/guidance', {
@@ -260,6 +331,8 @@ export default function VoiceAssistantHero({
           text,
           language: langToUse,
           apiKey: settings.geminiApiKey,
+          inferenceMode: selectedMode,
+          cloudConsent: cloudConsent,
         }),
       });
 
@@ -269,6 +342,29 @@ export default function VoiceAssistantHero({
       }
 
       const generatedPlan: LegalActionPlan = data.plan;
+
+      if (data.executionMetadata) {
+        generatedPlan.hybridExecution = data.executionMetadata;
+        setCurrentExecution(data.executionMetadata);
+      } else if (generatedPlan.hybridExecution) {
+        setCurrentExecution(generatedPlan.hybridExecution);
+      }
+
+      // If user consented, save to Cloud Firestore
+      if (cloudConsent) {
+        saveConsentCaseToFirestore({
+          id: `case-${Date.now()}`,
+          topic: generatedPlan.topic,
+          category: generatedPlan.category,
+          language: langToUse,
+          userSpeechOriginal: text,
+          plan: generatedPlan,
+          inferenceSource: generatedPlan.hybridExecution?.inferenceSource || 'in_cloud',
+          userConsentedToCloud: true,
+          createdAt: new Date().toISOString(),
+        }).catch(e => console.warn('[Firestore] Auto-save skipped:', e));
+      }
+
       setPlan(generatedPlan);
       setActiveOutputTab('roadmap');
 
@@ -462,7 +558,7 @@ export default function VoiceAssistantHero({
       if (match) {
         setUserSpokenText(match.sampleQuestion);
         setUserSpokenTranslation(match.sampleTranslation);
-        runLegalAnalysis(match.sampleQuestion, langCode);
+        startIntakeExtraction(match.sampleQuestion, langCode);
       }
       return;
     }
@@ -472,7 +568,7 @@ export default function VoiceAssistantHero({
     const { text, trans } = getPresetQuestion(promptType, selectedLanguage);
     setUserSpokenText(text);
     setUserSpokenTranslation(trans);
-    runLegalAnalysis(text, selectedLanguage);
+    startIntakeExtraction(text, selectedLanguage);
   };
 
   const handleManualSubmit = (e: React.FormEvent) => {
@@ -480,7 +576,7 @@ export default function VoiceAssistantHero({
     if (!manualText.trim()) return;
     setUserSpokenText(manualText.trim());
     setUserSpokenTranslation(manualText.trim());
-    runLegalAnalysis(manualText.trim(), selectedLanguage);
+    startIntakeExtraction(manualText.trim(), selectedLanguage);
     setManualText('');
   };
 
@@ -490,6 +586,15 @@ export default function VoiceAssistantHero({
 
   return (
     <div className="space-y-6">
+      {/* Live Firebase AI Logic Hybrid Inference Dashboard */}
+      <HybridAIDashboard
+        currentExecution={currentExecution}
+        selectedMode={selectedMode}
+        onModeChange={setSelectedMode}
+        cloudConsent={cloudConsent}
+        onConsentChange={setCloudConsent}
+      />
+
       {/* Editorial Hero Voice Card (Bespoke Luxury Juris Theme) */}
       <div className="legal-card relative overflow-hidden p-6 sm:p-10 text-center transition-all">
         {/* Soft heritage brass atmospheric glow */}
@@ -754,6 +859,16 @@ export default function VoiceAssistantHero({
         </div>
       )}
 
+      {/* Step 6 & 7: On-Device Fact Extraction & Review Before Full Analysis */}
+      {intakeData && !plan && (
+        <IntakeFactReview
+          intakeData={intakeData}
+          onProceedToFullAnalysis={handleProceedFromReview}
+          onCancel={() => setIntakeData(null)}
+          isProcessing={isProcessing}
+        />
+      )}
+
       {/* Structured Legal Action Plan Dashboard */}
       {plan && (
         <div className="legal-card overflow-hidden shadow-subtle transition-all space-y-4">
@@ -769,6 +884,11 @@ export default function VoiceAssistantHero({
               <h2 className="text-base sm:text-xl font-serif-legal font-bold text-ink-950 dark:text-white mt-1">
                 {plan.topic}
               </h2>
+              {plan.hybridExecution && (
+                <div className="mt-2.5">
+                  <InferenceSourceBadge metadata={plan.hybridExecution} />
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

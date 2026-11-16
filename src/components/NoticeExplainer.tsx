@@ -32,6 +32,7 @@ import { GNANI_SUPPORTED_LANGUAGES, getLanguageMeta } from '@/lib/languages';
 import { SAMPLE_NOTICES, parseAndExplainNoticeLocally, SampleDocumentItem } from '@/lib/noticeEngine';
 import { getAppSettings } from '@/lib/storage';
 import { useLanguage } from '@/lib/languageContext';
+import InferenceSourceBadge from './InferenceSourceBadge';
 
 function getSectionHeaderLabels(lang: LanguageCode) {
   if (lang === 'mr-IN') {
@@ -653,6 +654,12 @@ export default function NoticeExplainer() {
                     Financial Impact / Claimed Consideration:{' '}
                     <span className="text-brass-600 dark:text-brass-400 font-bold">{explanation.claimedAmount}</span>
                   </p>
+                )}
+
+                {(explanation as any).hybridExecution && (
+                  <div className="mt-2.5">
+                    <InferenceSourceBadge metadata={(explanation as any).hybridExecution} />
+                  </div>
                 )}
               </div>
 
