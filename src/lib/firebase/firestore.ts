@@ -15,10 +15,23 @@ import { getFirebaseApp, isFirebaseConfigured } from './config';
 import { LegalActionPlan } from '@/types';
 
 let dbInstance: Firestore | null = null;
+let firestoreWarned = false;
 
 export function getFirestoreDb(): Firestore | null {
   if (typeof window === 'undefined') return null;
   if (!isFirebaseConfigured()) return null;
+
+  // Cloud Firestore is optional per hackathon guidelines.
+  // To avoid "@firebase/firestore: Database (default) not found" when Firestore hasn't been created in Firebase Console,
+  // require NEXT_PUBLIC_FIREBASE_ENABLE_FIRESTORE=true.
+  const isEnabled = process.env.NEXT_PUBLIC_FIREBASE_ENABLE_FIRESTORE === 'true';
+  if (!isEnabled) {
+    if (!firestoreWarned && process.env.NODE_ENV !== 'production') {
+      console.info('[NyayaPath Firestore] Cloud Firestore sync is optional/dormant. Cases are safely stored in Case Vault. (Set NEXT_PUBLIC_FIREBASE_ENABLE_FIRESTORE=true after clicking "Create database" in Firebase Console to enable Firestore).');
+      firestoreWarned = true;
+    }
+    return null;
+  }
 
   try {
     if (!dbInstance) {

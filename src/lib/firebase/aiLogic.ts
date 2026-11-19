@@ -217,7 +217,16 @@ export async function runHybridInference(
       },
     };
   } catch (err: any) {
-    console.warn('[Firebase AI Logic] Hybrid generation encountered an issue, attempting safe fallback:', err);
+    if (err?.message?.includes('App Check') || err?.message?.includes('401')) {
+      console.warn(
+        '[Firebase AI Logic] App Check blocked client-direct cloud inference. Using safe server-side / local fallback.\n' +
+        '-> To enable direct client cloud inference on localhost, either:\n' +
+        '   1. Open Firebase Console > App Check > APIs > Vertex AI in Firebase and toggle to "Unenforced".\n' +
+        '   2. Or register your debug token in Firebase Console > App Check > Apps > Manage debug tokens.'
+      );
+    } else {
+      console.warn('[Firebase AI Logic] Hybrid generation encountered an issue, attempting safe fallback:', err);
+    }
     const duration = Math.round(performance.now() - startTime);
 
     // If on-device only was forced and failed, rethrow with clear error

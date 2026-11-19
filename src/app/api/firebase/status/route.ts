@@ -42,7 +42,7 @@ export async function GET() {
     });
 
     // Probe the AI Logic cloud service
-    let cloudAIStatus: 'ready' | 'pending_activation' | 'error' = 'ready';
+    let cloudAIStatus: 'ready' | 'pending_activation' | 'app_check_enforced' | 'error' = 'ready';
     let errorMessage = '';
 
     try {
@@ -50,15 +50,21 @@ export async function GET() {
     } catch (err: any) {
       errorMessage = err?.message || String(err);
       if (
-        errorMessage.includes('firebasevertexai.googleapis.com') ||
-        errorMessage.includes('api-not-enabled') ||
-        errorMessage.includes('Get started')
+        errorMessage.includes('firebasevertexai.googleapis.com') &&
+        (errorMessage.includes('api-not-enabled') || errorMessage.includes('Get started'))
       ) {
         cloudAIStatus = 'pending_activation';
+      } else if (
+        errorMessage.includes('App Check token is invalid') ||
+        errorMessage.includes('401')
+      ) {
+        cloudAIStatus = 'app_check_enforced';
       } else {
         cloudAIStatus = 'error';
       }
     }
+
+    const appCheckUrl = `https://console.firebase.google.com/project/${projectId}/appcheck/apis`;
 
     return NextResponse.json({
       configured: true,
@@ -66,11 +72,14 @@ export async function GET() {
       appId: appId.slice(0, 15) + '...',
       cloudAIStatus,
       activationUrl,
+      appCheckUrl,
       message:
         cloudAIStatus === 'ready'
           ? 'Firebase AI Logic is fully operational for both on-device and cloud hybrid inference!'
           : cloudAIStatus === 'pending_activation'
           ? 'Firebase AI API requires 1-click enablement in Firebase Console.'
+          : cloudAIStatus === 'app_check_enforced'
+          ? 'App Check is enforced for Vertex AI. For local testing, switch to "Unenforced" under App Check > APIs, or add your debug token.'
           : errorMessage,
     });
   } catch (err: any) {
