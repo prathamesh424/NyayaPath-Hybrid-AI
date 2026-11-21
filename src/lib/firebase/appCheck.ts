@@ -12,40 +12,28 @@ export function initAppCheck(): AppCheck | null {
   try {
     const app = getFirebaseApp();
     const recaptchaKey = process.env.NEXT_PUBLIC_RECAPTCHA_V3_SITE_KEY;
-    const debugToken = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN;
     const isExplicitlyDisabled = process.env.NEXT_PUBLIC_FIREBASE_DISABLE_APPCHECK === 'true';
 
-    if (isExplicitlyDisabled) {
-      console.info('[NyayaPath AppCheck] App Check is disabled via NEXT_PUBLIC_FIREBASE_DISABLE_APPCHECK=true.');
+    // Only activate App Check when a valid reCAPTCHA v3 site key is configured
+    // and App Check has not been explicitly disabled.
+    if (isExplicitlyDisabled || !recaptchaKey) {
       return null;
     }
 
-    if (recaptchaKey) {
-      appCheckInstance = initializeAppCheck(app, {
-        provider: new ReCaptchaV3Provider(recaptchaKey),
-        isTokenAutoRefreshEnabled: true,
-      });
-      return appCheckInstance;
-    }
-
-    // In local development or when a debug token is configured:
-    // Firebase supports using the official Debug Provider. Setting self.FIREBASE_APPCHECK_DEBUG_TOKEN
-    // will log a debug token to the browser console (F12) to be added in Firebase Console > App Check > Manage debug tokens.
+    // In local development with a live reCAPTCHA key, allow registering a debug token
+    const debugToken = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN;
     if (debugToken || process.env.NODE_ENV !== 'production') {
       if (typeof self !== 'undefined') {
         (self as any).FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken || true;
       }
-
-      // Use Google's standard web debug provider test key
-      appCheckInstance = initializeAppCheck(app, {
-        provider: new ReCaptchaV3Provider('6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'),
-        isTokenAutoRefreshEnabled: true,
-      });
-
-      return appCheckInstance;
     }
 
-    return null;
+    appCheckInstance = initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(recaptchaKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+
+    return appCheckInstance;
   } catch (err) {
     console.warn('[NyayaPath AppCheck] App Check initialization skipped:', err);
     return null;
