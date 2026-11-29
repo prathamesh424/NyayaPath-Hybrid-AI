@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NyayaPath — Pitch Deck | Scaler x WhisperFlow Build Challenge</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #08090d;
+    color: #e5e7eb;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide {
+    width: 1920px;
+    height: 1080px;
+    padding: 72px 96px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+    background: #0a0b10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Subtle ambient lighting */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(10, 11, 16, 0) 70%);
+    pointer-events: none;
+  }
+
+  .slide::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(30, 58, 138, 0.1) 0%, rgba(10, 11, 16, 0) 70%);
+    pointer-events: none;
+  }
+
+  /* Header */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #d4af37;
+    margin-bottom: 6px;
+  }
+
+  .slide-title {
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+
+  .slide-category {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #9ca3af;
+    letter-spacing: 1px;
+  }
+
+  .slide-number {
+    font-size: 20px;
+    font-weight: 600;
+    color: #d4af37;
+  }
+
+  /* Content area */
+  .slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 36px 0;
+  }
+
+  /* Footer */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 18px;
+    font-size: 13px;
+    color: #6b7280;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Cards & Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    background: rgba(18, 20, 29, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .card.highlight {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.03);
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #d4af37;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .stat-block {
+    margin-bottom: 16px;
+  }
+
+  .stat-number {
+    font-family: 'Cinzel', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #d4af37;
+    line-height: 1;
+  }
+
+  .stat-caption {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  ul.bullet-list {
+    list-style: none;
+    margin-top: 10px;
+  }
+
+  ul.bullet-list li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  ul.bullet-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: #d4af37;
+    font-weight: bold;
+  }
+
+  /* Table styling */
+  table.deck-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  table.deck-table th {
+    text-align: left;
+    padding: 14px 18px;
+    background: rgba(212, 175, 55, 0.08);
+    color: #d4af37;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  table.deck-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  table.deck-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    background: rgba(212, 175, 55, 0.15);
+    color: #f1c40f;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  .badge-blue {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+
+  /* Hero slide */
+  .hero-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title span {
+    color: #d4af37;
+  }
+
+  .hero-subtitle {
+    font-size: 22px;
+    color: #94a3b8;
+    max-width: 900px;
+    margin: 0 auto 36px auto;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .meta-chip {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+  <!-- SLIDE 1: Title & Overview -->
+  <div class="slide hero-slide">
+    <div style="max-width: 1200px;">
+      <div class="brand-tag">Scaler x WhisperFlow Build Challenge Submission</div>
+      <h1 class="hero-title">NYAYAPATH <span>(न्यायपथ)</span></h1>
+      <p class="hero-subtitle">
+        A Voice-First Multilingual Legal Action Assistant for Bharat: Combining On-Device Gemini Nano with Cloud AI for Instant, Private Triage and Procedural Roadmaps.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-chip">Domain: Indic Voice AI & Legal Technology</div>
+        <div class="meta-chip">Architecture: Dual-Tier Hybrid Edge + Cloud AI</div>
+        <div class="meta-chip">Focus: 72-Hour Statutory Limitation Rescue</div>
+      </div>
+    </div>
+    <div class="slide-footer" style="width: 100%;">
+      <div>Confidential Pitch Deck — Scaler x WhisperFlow 2026</div>
+      <div>Slide 01 / 08</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: The Core Problem -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">The Structural Breakdown</div>
+        <div class="slide-title">1. The Problem: The 72-Hour Legal Friction Point</div>
+      </div>
+      <div class="slide-category">
+        <div>CHALLENGE</div>
+        <div class="slide-number">02 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-block">
+            <div class="stat-number">40M+</div>
+            <div class="stat-caption">Pending cases backlogged across Indian District and High Courts.</div>
+          </div>
+          <div class="card-title">Fatal Statutory Deadlines</div>
+          <div class="card-body">
+            In disputes like cheque dishonor (Sec 138 NI Act) or unlawful eviction (Sec 6 Specific Relief Act), citizens hold strict 15-day and 30-day non-extendable response windows. Missing these early windows irreversibly compromises their legal defense.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stat-block">
+            <div class="stat-number">90%+</div>
+            <div class="stat-caption">Of India speaks regional Indic mother tongues, not English.</div>
+          </div>
+          <div class="card-title">The Language & Legalese Chasm</div>
+          <div class="card-body">
+            Statutes, summonses, and tenancy agreements are written in archaic Anglo-Indian legalese. Non-lawyers cannot decipher basic threshold rights: <em>"What Act governs this?"</em> and <em>"What evidence must I preserve today?"</em>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stat-block">
+            <div class="stat-number">₹3,000+</div>
+            <div class="stat-caption">Average baseline cost of an initial advocate chamber consultation.</div>
+          </div>
+          <div class="card-title">Cost & Severe Privacy Barriers</div>
+          <div class="card-body">
+            Preliminary legal advice demands lost daily wages and steep upfront consultation fees. Furthermore, citizens discussing sensitive family property or matrimonial friction refuse to send raw voice recordings across insecure cloud endpoints.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Section: Problem & Context</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Target Users -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">Market Archetypes</div>
+        <div class="slide-title">2. Target Users: Who Faces The Problem</div>
+      </div>
+      <div class="slide-category">
+        <div>USER SEGMENTS</div>
+        <div class="slide-number">03 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">User Persona A</div>
+          <div class="card-title">Agricultural Landholder (Rural / Semi-Urban)</div>
+          <div class="card-body">
+            <strong>Context:</strong> Disputing boundary encroachment, fence destruction, or fraudulent mutation entries in land records.<br><br>
+            <strong>Pain Point:</strong> Unfamiliar with revenue court hierarchy (Tehsildar vs SDO). Requires immediate guidance on gathering 7/12 extracts, Ferfar Patra, and lodging a police station Non-Cognizable (NC) diary entry to prevent ad-interim possession loss.<br><br>
+            <strong>Governing Laws:</strong> Code of Civil Procedure (Order 39), Maharashtra Land Revenue Code / State Tenancy Acts.
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-label">User Persona B</div>
+          <div class="card-title">Informal SME Vendor / Trader</div>
+          <div class="card-body">
+            <strong>Context:</strong> Holding bounced cheques from distributors or unpaid commercial invoices totaling ₹50,000 to ₹5,00,000.<br><br>
+            <strong>Pain Point:</strong> Ignorant of the strict 15-day statutory demand notice window following bank return memo receipt under Section 138 of the Negotiable Instruments Act. Delays extinguish criminal remedy.<br><br>
+            <strong>Governing Laws:</strong> Section 138/142 Negotiable Instruments Act 1881, Order 37 CPC Summary Suits.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">User Persona C</div>
+          <div class="card-title">Urban Tenant & Early-Career Professional</div>
+          <div class="card-body">
+            <strong>Context:</strong> Facing sudden security deposit forfeiture, electricity cutoffs, or coercive employment bond penalties upon job exit.<br><br>
+            <strong>Pain Point:</strong> Intimidated by unilateral agreement clauses. Unaware that non-compete covenants are null and void under Section 27 of the Indian Contract Act 1872.<br><br>
+            <strong>Governing Laws:</strong> Model Tenancy Act, Section 27 Indian Contract Act 1872, Specific Relief Act 1963.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Section: Target Demographics</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Solution Architecture -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">Product Engineering</div>
+        <div class="slide-title">3. The Solution: Voice-In, Structured Strategy-Out</div>
+      </div>
+      <div class="slide-category">
+        <div>SOLUTION</div>
+        <div class="slide-number">04 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-label">Input Layer</div>
+          <div class="card-title">Indic Voice Intake</div>
+          <div class="card-body">
+            Citizens speak colloquially in 12 Indian regional languages (Hindi, Marathi, Tamil, Bengali, Telugu, Gujarati, etc.). Speech is transcribed via high-accuracy Whisper / Gnani Prisma STT with native dialect and Hinglish resilience.
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-label">Edge Tier (Nano)</div>
+          <div class="card-title">On-Device Privacy</div>
+          <div class="card-body">
+            Preliminary fact parsing, disputed amount redaction, party identification, and categorization execute locally on Gemini Nano via Chrome Built-in AI. Zero network transmission; sub-300ms latency.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Cloud Tier (Flash)</div>
+          <div class="card-title">Statutory Reasoning</div>
+          <div class="card-body">
+            Complex multi-statute synthesis (cross-referencing Section 138 NI Act with CPC and Limitation Act) is routed via Firebase AI Logic to Gemini 2.5 Flash, returning structured, typed legal action plans.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Output Layer</div>
+          <div class="card-title">48kHz Voice + Roadmap</div>
+          <div class="card-body">
+            Outputs a 4-step chronological roadmap, limitation countdown clock, and evidentiary checklist. The full brief is spoken aloud in authentic Indic accents via 48kHz Gnani Timbre audio streaming.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Section: Product & Architecture</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Technical Dependencies -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">Stack & Integration Matrix</div>
+        <div class="slide-title">4. What It Depends On: Technical Foundations</div>
+      </div>
+      <div class="slide-category">
+        <div>DEPENDENCIES</div>
+        <div class="slide-number">05 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <table class="deck-table">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Component</th>
+            <th style="width: 30%;">Technology & Service</th>
+            <th style="width: 50%;">Core Function & Operational Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Speech Recognition</strong></td>
+            <td>WhisperFlow / Gnani Prisma STT (v3.0)</td>
+            <td>Transcribes live spoken audio into text across 12 Indic vernaculars with acoustic models trained on accented and colloquial dialects.</td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid AI Orchestration</strong></td>
+            <td>Firebase AI Logic SDK (<span class="badge">InferenceMode.PREFER_ON_DEVICE</span>)</td>
+            <td>Orchestrates hybrid inference; attempts local execution on client Gemini Nano, falling back to Google Cloud Gemini 2.5 Flash when necessary.</td>
+          </tr>
+          <tr>
+            <td><strong>On-Device LLM</strong></td>
+            <td>Chrome Built-in AI (Gemini Nano / Prompt API)</td>
+            <td>Performs zero-cost, zero-egress entity extraction and initial grievance classification directly on client NPU/CPU hardware.</td>
+          </tr>
+          <tr>
+            <td><strong>Speech Synthesis</strong></td>
+            <td>Gnani Timbre v3.0 (48kHz Studio PCM)</td>
+            <td>Streams high-fidelity Indic voice responses (female/male personas) with client-side AbortController interruption support.</td>
+          </tr>
+          <tr>
+            <td><strong>Full-Stack Framework</strong></td>
+            <td>Next.js 16 (App Router), React 19, TypeScript</td>
+            <td>High-performance SSR and client hydration; dark obsidian high-contrast responsive legal interface.</td>
+          </tr>
+          <tr>
+            <td><strong>Database & Vault</strong></td>
+            <td>Supabase PostgreSQL (RLS Policies)</td>
+            <td>Encrypted citizen case vault storing audio recordings, transcribed texts, and action roadmaps with local-first offline fallback.</td>
+          </tr>
+          <tr>
+            <td><strong>Security Attestation</strong></td>
+            <td>Firebase App Check</td>
+            <td>Protects backend cloud endpoints and model quota against automated scraping and unauthenticated replay attacks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Section: Technical Dependencies</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Market Opportunity & Unit Economics -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">Economic Viability</div>
+        <div class="slide-title">5. Market Opportunity & Edge Unit Economics</div>
+      </div>
+      <div class="slide-category">
+        <div>BUSINESS MODEL</div>
+        <div class="slide-number">06 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-label">Market Opportunity (India)</div>
+          <div class="card-title">Addressing The World's Largest Legal Aid Vacuum</div>
+          <div class="card-body">
+            <ul class="bullet-list">
+              <li><strong>Total Population:</strong> 1.42 Billion citizens, with 850M+ active mobile internet users entering formal digital banking and property markets.</li>
+              <li><strong>Annual Dispute Volume:</strong> ~120M formal notices, cheque bounces, tenancy disputes, and consumer grievances initiated annually.</li>
+              <li><strong>Advocate Density Bottleneck:</strong> India has only ~1.4 advocates per 1,000 citizens, concentrated in Tier-1 metros, leaving Tier-2/3 and rural areas legally underserved.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-label">Unit Economics Advantage</div>
+          <div class="card-title">Hybrid Edge Architecture Drives Zero-Cost Triage</div>
+          <div class="card-body">
+            <ul class="bullet-list">
+              <li><strong>Zero-Token Edge Parsing:</strong> Running initial speech comprehension and entity extraction on Gemini Nano costs <strong>$0.00 in cloud tokens</strong>.</li>
+              <li><strong>Selective Cloud Routing:</strong> Only verified, complex queries escalate to Gemini 2.5 Flash, reducing total cloud inference expenditure by <strong>65% to 75%</strong> compared to pure cloud architectures.</li>
+              <li><strong>Monetization Vectors:</strong>
+                <br>1. Free citizen tier for threshold limitation deadlines and evidence roadmaps.
+                <br>2. B2B Advocate SaaS tier (Case Vault Pro, notice drafting, e-Courts tracking).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Section: Market & Economics</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: Launch Plan -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">GTM Execution Roadmap</div>
+        <div class="slide-title">6. Launch Plan: Phased Go-To-Market Strategy</div>
+      </div>
+      <div class="slide-category">
+        <div>GO-TO-MARKET</div>
+        <div class="slide-number">07 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Phase 1: Months 1 – 3</div>
+          <div class="card-title">Pilot & Legal Aid Integration</div>
+          <div class="card-body">
+            <strong>Target:</strong> 10,000 Initial Intakes in Maharashtra & Karnataka.<br><br>
+            <ul class="bullet-list">
+              <li>Deploy pilot programs with State Legal Services Authorities (SLSA) and District Court Legal Aid Clinics.</li>
+              <li>Integrate Bar Council registered pro-bono advocate panels for verified human handoffs.</li>
+              <li>Benchmarking local Gemini Nano performance across mobile and desktop browser hardware.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-label">Phase 2: Months 4 – 6</div>
+          <div class="card-title">Vernacular Consumer Rollout</div>
+          <div class="card-body">
+            <strong>Target:</strong> 250,000 Active Citizen Queries.<br><br>
+            <ul class="bullet-list">
+              <li>Launch Progressive Web App (PWA) with zero-install footprint across Hindi, Marathi, Tamil, and Telugu.</li>
+              <li>Deploy WhatsApp Voice Bot integration enabling voice-note intake directly from messaging apps.</li>
+              <li>Distribute pre-consultation "Evidence Checklists" through local village panchayats and SME trade associations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Phase 3: Months 7 – 12</div>
+          <div class="card-title">B2B Chamber Scale & e-Courts</div>
+          <div class="card-body">
+            <strong>Target:</strong> 5,000 Subscribed Law Chambers.<br><br>
+            <ul class="bullet-list">
+              <li>Monetize Case Vault Pro: Advocate client management, client audio transcription, and notice auto-drafting.</li>
+              <li>Integrate national e-Courts Services API for real-time CNR case status tracking and automated hearing notifications.</li>
+              <li>Expand on-device offline notice generation capabilities on Gemini Nano.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Section: Go-To-Market Plan</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: Governance & Conclusion -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="brand-tag">Governance & Vision</div>
+        <div class="slide-title">7. Legal Ethics, Governance & Summary</div>
+      </div>
+      <div class="slide-category">
+        <div>CONCLUSION</div>
+        <div class="slide-number">08 / 08</div>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-label">Ethical & Regulatory Safeguards</div>
+          <div class="card-title">Clear Boundary: Legal Information, Not Representation</div>
+          <div class="card-body">
+            <ul class="bullet-list">
+              <li><strong>Bar Council Compliance:</strong> Strict, visible statutory disclaimers. NyayaPath acts solely as an automated procedural action planner and evidence organizer. It does not replace an enrolled Bar Council advocate or establish attorney-client privilege.</li>
+              <li><strong>Data Privacy by Design:</strong> Personal identifiers (names, addresses, land survey numbers) remain scrubbed on the client device. Cloud transmission occurs only with explicit user consent.</li>
+              <li><strong>Anti-Hallucination Guardrails:</strong> Structured output format restricts generation to codified Indian statutes (CPC, CrPC, NI Act, Specific Relief Act).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-label">Executive Conclusion</div>
+          <div class="card-title">Democratizing Justice Through Hybrid AI</div>
+          <div class="card-body">
+            NyayaPath proves that modern artificial intelligence achieves its highest public value when engineered for inclusivity:
+            <br><br>
+            By combining <strong>Whisper / Gnani voice processing</strong> with <strong>Firebase Hybrid AI (Gemini Nano on-device + Gemini 2.5 Flash in cloud)</strong>, NyayaPath ensures that no Indian citizen forfeits their lawful rights simply because they cannot speak English or afford preliminary consultation fees.
+            <br><br>
+            <strong>Live Platform:</strong> https://nyaya-path-gilt.vercel.app/<br>
+            <strong>Open-Source Codebase:</strong> https://github.com/prathamesh-ghuge/BaatSeBrief
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>NyayaPath: Voice-First Legal Action Planner</div>
+      <div>Scaler x WhisperFlow Build Challenge 2026</div>
+    </div>
+  </div>
+
+</body>
+</html>
